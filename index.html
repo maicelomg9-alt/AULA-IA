@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AULA IA</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+      .app {
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    height: 100vh;
+    background: #111827;
+    border-radius: 0;
+    box-shadow: none;
+    display: flex;
+    overflow: hidden;
+}      .menu {
+    width: 260px;
+    min-width: 260px;
+    height: 100%;
+    background: #0b1220;
+    padding: 25px 16px;
+    border-right: 1px solid #263044;
+    flex-shrink: 0;
+}
+
+       .logo {
+    text-align: left;
+    margin-bottom: 30px;
+    padding-left: 5px;
+}
+
+        .logo h1 {
+            color: #38bdf8;
+            font-size: 28px;
+        }
+
+        .logo p {
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .menu button {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 12px;
+            border: none;
+            border-radius: 12px;
+            background: #1e293b;
+            color: white;
+            cursor: pointer;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .menu button:hover {
+            background: #2563eb;
+        }
+
+        .chat {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            padding: 25px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .header h2 {
+            font-size: 24px;
+        }
+
+        .header p {
+            color: #94a3b8;
+            margin-top: 5px;
+        }
+
+        .messages {
+    flex: 1;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+        .message {
+            max-width: 75%;
+            padding: 15px 18px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .ia {
+            background: #1e293b;
+        }
+
+        .user {
+            background: #2563eb;
+            margin-left: auto;
+        }
+
+.input-area input {
+    flex: 1;
+    padding: 18px;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    outline: none;
+    background: #1e293b;
+    color: white;
+    font-size: 16px;
+}
+
+.input-area button {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 14px;
+    background: #38bdf8;
+    color: #082f49;
+    font-weight: bold;
+    cursor: pointer;
+}
+        .input-area button:hover {
+            background: #7dd3fc;
+        }
+
+        @media (max-width: 700px) {
+            .menu {
+                display: none;
+            }
+
+            .app {
+                width: 95%;
+            }
+        }
+   
+/* =================================
+   AULA IA - DISEÑO RESPONSIVE
+   ================================= */
+
+/* Tablets */
+@media (max-width: 900px) {
+  .app {
+    width: 96%;
+    max-width: 100%;
+  }
+
+  .menu {
+    width: 190px;
+    padding: 20px 14px;
+  }
+
+  .header {
+    padding: 20px;
+  }
+
+  .messages {
+    padding: 20px;
+  }
+}
+
+/* Celulares */
+@media (max-width: 700px) {
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 10px;
+    align-items: stretch;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 100%;
+    min-height: 85vh;
+    min-height: 85dvh;
+    flex-direction: column;
+    border-radius: 18px;
+  }
+
+  .menu {
+    display: none;
+  }
+
+  .chat {
+    width: 100%;
+    min-width: 0;
+    min-height: 85vh;
+    min-height: 85dvh;
+  }
+
+  .header {
+    padding: 18px;
+  }
+
+  .header h2 {
+    font-size: 21px;
+  }
+
+  .messages {
+    padding: 16px;
+  }
+
+  .message {
+    max-width: 92%;
+    padding: 13px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .input-area {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .input-area input {
+    min-width: 0;
+    font-size: 14px;
+  }
+
+  .input-area button {
+    padding: 13px 16px;
+    white-space: nowrap;
+  }
+}
+
+/* Celulares pequeños */
+@media (max-width: 380px) {
+  .header h2 {
+    font-size: 18px;
+  }
+
+  .input-area button {
+    padding: 12px;
+    font-size: 13px;
+  }
+}
+
+   /* Pantalla de presentación AULA IA */
+.pantalla-bienvenida {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    background: linear-gradient(135deg, #0b1220, #172f65, #312e81);
+}
+
+.pantalla-bienvenida h1 {
+    font-size: 48px;
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
+
+.pantalla-bienvenida p {
+    color: white;
+    font-size: 19px;
+    max-width: 550px;
+    line-height: 1.6;
+}
+
+.boton-comenzar {
+    margin-top: 25px;
+    padding: 16px 40px;
+    border: none;
+    border-radius: 30px;
+    background: #38bdf8;
+    color: #082f49;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.oculta {
+    display: none !important;
+}
+.inicio-chat {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    flex: 1;
+}
+
+.presentacion {
+    width: 100%;
+    text-align: center;
+}
+
+.presentacion h1,
+.presentacion p {
+    text-align: center;
+}
+.input-area {
+    display: flex;
+    align-items: center;
+    width: calc(100% - 40px);
+    max-width: 750px;
+    margin: 20px auto;
+    padding: 10px 14px;
+    background: #303030;
+    border: 1px solid #454545;
+    border-radius: 35px;
+    gap: 12px;
+    box-sizing: border-box;
+}
+
+.input-area input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    font-size: 16px;
+}
+
+.input-area input::placeholder {
+    color: #bdbdbd;
+}
+
+.boton-mas,
+.boton-microfono,
+.boton-enviar {
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.boton-mas {
+    background: transparent;
+    color: white;
+    font-size: 34px;
+}
+
+.boton-microfono {
+    background: transparent;
+    font-size: 22px;
+}
+
+.boton-enviar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #3569ed;
+    color: white;
+    font-size: 27px;
+}
+/* Menú de archivos */
+.adjuntar {
+    position: relative;
+}
+
+.menu-adjuntos {
+    display: none;
+    position: absolute;
+    bottom: 60px;
+    left: 0;
+    width: 190px;
+    padding: 8px;
+    background: #303030;
+    border: 1px solid #505050;
+    border-radius: 15px;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 1000;
+}
+
+.menu-adjuntos.visible {
+    display: flex;
+}
+
+.menu-adjuntos button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: white;
+    text-align: left;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.menu-adjuntos button:hover {
+    background: #454545;
+}
+</style>
+</head>
+
+<body>
+<div class="pantalla-bienvenida" id="bienvenida">
+    <h1>🤖 AULA IA</h1>
+    <p>Tu aprendizaje, impulsado por inteligencia artificial.</p>
+    <p>Un asistente virtual diseñado para ayudarte a aprender, resolver dudas y mejorar tus conocimientos.</p>
+    <button class="boton-comenzar" onclick="comenzarAula()">
+        COMENZAR
+    </button>
+</div>
+    
+<div class="app oculta" id="aplicacion">
+
+    <main class="chat">
+
+        <section class="inicio-chat">
+
+            <div class="presentacion">
+                <h1>🔷 AULA IA</h1>
+                <p>Tu asistente educativo con inteligencia artificial</p>
+            </div>
+
+        </section>
+
+        <section class="messages" id="messages">
+            <div class="message ia">
+                🤖 ¡Hola! Soy AULA IA. Estoy aquí para ayudarte a aprender.
+            </div>
+        </section>
+<div class="input-area">
+    <div class="adjuntar">
+    <button type="button" class="boton-mas"
+        onclick="document.getElementById('menu-adjuntos').classList.toggle('visible')">
+        +
+    </button>
+
+    <div id="menu-adjuntos" class="menu-adjuntos">
+        <button type="button" onclick="seleccionarArchivo('documento')">📄 Documento</button>
+        <button type="button" onclick="seleccionarArchivo('imagen')">🖼️ Imagen</button>
+        <button type="button" onclick="seleccionarArchivo('pdf')">📕 PDF</button>
+        <button type="button" onclick="seleccionarArchivo('camara')">📷 Cámara</button>
+    </div>
+</div>
+
+    <input
+        type="text"
+        id="input"
+        placeholder="Preguntar a AULA IA"
+        onkeydown="if(event.key === 'Enter') enviarMensaje()"
+    >
+
+    <button type="button" class="boton-microfono" onclick="iniciarDictado()">
+    🎙️
+</button>
+   
+    <button class="boton-enviar" onclick="enviarMensaje()">
+        ↑
+    </button>
+</div>
+<!-- Selector de documentos -->
+<input type="file" id="archivo-documento"
+accept=".doc,.docx,.txt,.odt" hidden
+onchange="mostrarArchivo(this)">
+
+<!-- Selector de imágenes -->
+<input type="file" id="archivo-imagen"
+accept="image/*" hidden
+onchange="mostrarArchivo(this)">
+
+<!-- Selector de PDF -->
+<input type="file" id="archivo-pdf"
+accept=".pdf,application/pdf" hidden
+onchange="mostrarArchivo(this)">
+
+<!-- Cámara -->
+<input type="file" id="archivo-camara"
+accept="image/*" capture="environment" hidden
+onchange="mostrarArchivo(this)">
+    </main>
+
+</div>
+
+
+    <script>
+function mostrarSeccion(seccion) {
+
+    const messages = document.getElementById("messages");
+
+    if (seccion === "inicio") {
+
+        messages.innerHTML = `
+            <div class="message ia">
+                🤖 ¡Hola! Soy AULA IA.
+            </div>
+
+            <div class="message ia">
+                📚 Soy tu asistente escolar. Puedes consultar tus tareas,
+                horarios y utilizar el modo estudio.
+            </div>
+        `;
+
+    }
+
+    if (seccion === "tareas") {
+
+        messages.innerHTML = `
+            <div class="message ia">
+                📚 <strong>MIS TAREAS</strong>
+            </div>
+
+            <div class="message ia">
+                📐 Matemática: Resolver ejercicios de la página 45.
+            </div>
+
+            <div class="message ia">
+                📖 Comunicación: Leer la lectura asignada.
+            </div>
+
+            <div class="message ia">
+                💻 Computación: Terminar el proyecto AULA IA.
+            </div>
+
+            <div class="message ia">
+                🔬 Ciencia y Tecnología: Preparar exposición.
+            </div>
+        `;
+
+    }
+
+    if (seccion === "horarios") {
+
+        messages.innerHTML = `
+            <div class="message ia">
+                🕐 <strong>HORARIO DE CLASES</strong>
+            </div>
+
+            <div class="message ia">
+                📅 Lunes: Matemática → Comunicación → Computación
+            </div>
+
+            <div class="message ia">
+                📅 Martes: Ciencia → Inglés → Matemática
+            </div>
+
+            <div class="message ia">
+                📅 Miércoles: Comunicación → Computación → Educación Física
+            </div>
+
+            <div class="message ia">
+                📅 Jueves: Matemática → Ciencia → Inglés
+            </div>
+
+            <div class="message ia">
+                📅 Viernes: Computación → Comunicación → Arte
+            </div>
+        `;
+
+    }
+
+    if (seccion === "estudio") {
+
+        messages.innerHTML = `
+            <div class="message ia">
+                📝 <strong>MODO ESTUDIO</strong>
+            </div>
+
+            <div class="message ia">
+                🧠 Pregunta: ¿Cuál es el planeta más cercano al Sol?
+            </div>
+
+            <div class="message user">
+                A) Venus<br>
+                B) Mercurio<br>
+                C) Marte
+            </div>
+
+            <button onclick="respuestaQuiz()"
+                style="
+                    padding:12px;
+                    border:none;
+                    border-radius:10px;
+                    background:#38bdf8;
+                    cursor:pointer;
+                    font-weight:bold;
+                ">
+                Siguiente pregunta ➜
+            </button>
+        `;
+
+    }
+
+    if (seccion === "comunicados") {
+
+        messages.innerHTML = `
+            <div class="message ia">
+                📢 <strong>COMUNICADOS</strong>
+            </div>
+
+            <div class="message ia">
+                📌 Mañana habrá actividad académica.
+            </div>
+
+            <div class="message ia">
+                📌 Recuerda presentar tus tareas pendientes.
+            </div>
+
+            <div class="message ia">
+                📌 La exposición de Computación será esta semana.
+            </div>
+        `;
+
+    }
+}
+
+
+let preguntaActual = 0;
+
+const preguntas = [
+    {
+        pregunta: "¿Cuál es el planeta más cercano al Sol?",
+        opciones: ["A) Venus", "B) Mercurio", "C) Marte"],
+        correcta: 1
+    },
+    {
+        pregunta: "¿Cuánto es 5 + 7?",
+        opciones: ["A) 10", "B) 12", "C) 14"],
+        correcta: 1
+    },
+    {
+        pregunta: "¿Cuál es la capital del Perú?",
+        opciones: ["A) Lima", "B) Cusco", "C) Arequipa"],
+        correcta: 0
+    },
+    {
+        pregunta: "¿Qué lenguaje se utiliza para estructurar una página web?",
+        opciones: ["A) HTML", "B) Python", "C) Excel"],
+        correcta: 0
+    },
+    {
+        pregunta: "¿Cuál es el resultado de 10 × 5?",
+        opciones: ["A) 15", "B) 50", "C) 100"],
+        correcta: 1
+    },
+    {
+        pregunta: "¿Qué dispositivo se utiliza para escribir en una computadora?",
+        opciones: ["A) Monitor", "B) Parlante", "C) Teclado"],
+        correcta: 2
+    },
+    {
+        pregunta: "¿Qué significa CPU?",
+        opciones: [
+            "A) Unidad Central de Procesamiento",
+            "B) Unidad de Control Personal",
+            "C) Programa Central de Usuario"
+        ],
+        correcta: 0
+    },
+    {
+        pregunta: "¿Cuál de estos es un navegador web?",
+        opciones: ["A) Chrome", "B) Windows", "C) Word"],
+        correcta: 0
+    },
+    {
+        pregunta: "¿Cuál es el resultado de 9 × 9?",
+        opciones: ["A) 72", "B) 81", "C) 90"],
+        correcta: 1
+    },
+    {
+        pregunta: "¿Qué extensión corresponde a una página HTML?",
+        opciones: ["A) .jpg", "B) .mp3", "C) .html"],
+        correcta: 2
+    }
+];
+
+let puntaje = 0;
+
+function respuestaQuiz() {
+
+    const messages = document.getElementById("messages");
+
+    if (preguntaActual >= preguntas.length) {
+        messages.innerHTML = `
+            <div class="message ia">
+                🏆 <strong>¡Quiz terminado!</strong>
+            </div>
+
+            <div class="message ia">
+                🎉 Tu puntaje final es:
+                <strong>${puntaje} / ${preguntas.length}</strong>
+            </div>
+
+            <button onclick="preguntaActual = 0; puntaje = 0; respuestaQuiz()"
+                style="
+                padding:12px;
+                border:none;
+                border-radius:10px;
+                background:#38bdf8;
+                cursor:pointer;
+                font-weight:bold;">
+                🔄 Volver a jugar
+            </button>
+        `;
+
+        return;
+    }
+
+    const p = preguntas[preguntaActual];
+
+    messages.innerHTML = `
+        <div class="message ia">
+            🧠 <strong>Pregunta ${preguntaActual + 1} de ${preguntas.length}</strong>
+        </div>
+
+        <div class="message ia">
+            📚 ${p.pregunta}
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px; margin:15px 0;">
+
+            <button onclick="responder(0)"
+                style="padding:14px; border:none; border-radius:10px; cursor:pointer; text-align:left;">
+                ${p.opciones[0]}
+            </button>
+
+            <button onclick="responder(1)"
+                style="padding:14px; border:none; border-radius:10px; cursor:pointer; text-align:left;">
+                ${p.opciones[1]}
+            </button>
+
+            <button onclick="responder(2)"
+                style="padding:14px; border:none; border-radius:10px; cursor:pointer; text-align:left;">
+                ${p.opciones[2]}
+            </button>
+
+        </div>
+    `;
+}
+
+function responder(opcion) {
+
+    const messages = document.getElementById("messages");
+    const p = preguntas[preguntaActual];
+
+    // Evitar responder dos veces
+    const botones = document.querySelectorAll("#messages button");
+    botones.forEach(boton => {
+        boton.disabled = true;
+    });
+
+    let resultado = "";
+
+    if (opcion === p.correcta) {
+        puntaje++;
+        resultado = `
+            <div class="message ia">
+                ✅ <strong>¡Correcto!</strong> +1 punto
+            </div>
+        `;
+    } else {
+        resultado = `
+            <div class="message ia">
+                ❌ <strong>Incorrecto.</strong><br>
+                La respuesta correcta era:
+                <strong>${p.opciones[p.correcta]}</strong>
+            </div>
+        `;
+    }
+
+    // Mostrar resultado
+    messages.innerHTML += resultado;
+
+    // Botón para pasar a la siguiente pregunta
+    messages.innerHTML += `
+        <div class="message ia">
+            <button onclick="siguientePregunta()"
+                style="
+                    padding:12px 18px;
+                    border:none;
+                    border-radius:10px;
+                    background:#38bdf8;
+                    cursor:pointer;
+                    font-weight:bold;
+                ">
+                ➡️ Siguiente pregunta
+            </button>
+        </div>
+    `;
+
+    messages.scrollTop = messages.scrollHeight;
+}
+
+
+function siguientePregunta() {
+
+    preguntaActual++;
+
+    respuestaQuiz();
+}
+
+
+
+function seleccionarArchivo(tipo) {
+    document.getElementById('menu-adjuntos').classList.remove('visible');
+
+    const archivos = {
+        documento: 'archivo-documento',
+        imagen: 'archivo-imagen',
+        pdf: 'archivo-pdf',
+        camara: 'archivo-camara'
+    };
+
+    document.getElementById(archivos[tipo]).click();
+}
+
+function mostrarArchivo(input) {
+    if (input.files.length > 0) {
+        const archivo = input.files[0];
+        alert("Archivo seleccionado: " + archivo.name);
+    }
+}   
+function iniciarDictado() {
+    const SpeechRecognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+        alert("Tu navegador no admite reconocimiento de voz.");
+        return;
+    }
+
+    const reconocimiento = new SpeechRecognition();
+
+    reconocimiento.lang = "es-PE";
+    reconocimiento.continuous = false;
+    reconocimiento.interimResults = false;
+
+    reconocimiento.onresult = function(event) {
+        const texto = event.results[0][0].transcript;
+        document.getElementById("input").value = texto;
+    };
+
+    reconocimiento.onerror = function() {
+        alert("No se pudo reconocer tu voz. Inténtalo otra vez.");
+    };
+
+    reconocimiento.start();
+}
+async function enviarMensaje() {
+ 
+    const input = document.getElementById("input");
+    const messages = document.getElementById("messages");
+
+    const pregunta = input.value.trim();
+
+    if (pregunta === "") {
+        return;
+    }
+
+    // Mostrar el mensaje del usuario
+    const mensajeUsuario = document.createElement("div");
+    mensajeUsuario.className = "message user";
+    mensajeUsuario.textContent = pregunta;
+    messages.appendChild(mensajeUsuario);
+
+    input.value = "";
+
+    // Mostrar mensaje mientras responde la IA
+    const respuesta = document.createElement("div");
+    respuesta.className = "message ia";
+    respuesta.textContent = "🤖 AULA IA está pensando...";
+    messages.appendChild(respuesta);
+
+    messages.scrollTop = messages.scrollHeight;
+
+    try {
+        const resultado = await fetch("/api/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                pregunta: pregunta
+            })
+        });
+
+        const datos = await resultado.json();
+
+        if (!resultado.ok) {
+            throw new Error(datos.error || "Error al consultar la IA");
+        }
+
+        respuesta.textContent = datos.respuesta;
+
+    } catch (error) {
+        respuesta.textContent =
+            "⚠️ No pude conectarme con la IA. Revisa el servidor.";
+        console.error("Error:", error);
+    }
+
+    messages.scrollTop = messages.scrollHeight;
+}
+
+function comenzarAula() {
+    document.getElementById("bienvenida").classList.add("oculta");
+    document.getElementById("aplicacion").classList.remove("oculta");
+}
+    </script>
+
+</body>
+</html>
